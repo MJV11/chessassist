@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Chess Assistant",
+  "version": "2.0.0",
+  "description": "Stockfish-powered evaluation and opening identification for chess.com",
+  "permissions": ["activeTab", "sidePanel"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.chess.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "stockfish-18-lite-single.js",
+        "stockfish-18-lite-single.wasm"
+      ],
+      "matches": ["*://*.chess.com/*"]
+    }
+  ],
+  "action": {
+    "default_title": "Toggle Chess Assistant"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

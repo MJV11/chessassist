@@ -1,0 +1,7 @@
+node_modules/
+dist/
+# Generated for local HTML preview (`npm run preview`)
+sidepanel.css
+sidepanel.js
+stockfish-18-lite-single.js
+stockfish-18-lite-single.wasm

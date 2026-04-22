@@ -1,0 +1,22 @@
+{
+  "name": "chess-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs && echo 'Watching...' && npx esbuild src/content.js --bundle --outfile=dist/content.js --format=iife --target=chrome120 --watch",
+    "preview": "node preview.mjs"
+  },
+  "dependencies": {
+    "chess.js": "^1.0.0-beta.8",
+    "flowbite": "^4.0.1",
+    "preact": "^10.29.1",
+    "stockfish": "^18.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.2",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.2.2"
+  }
+}
